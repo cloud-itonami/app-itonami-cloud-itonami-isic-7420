@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-742-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic7420",
+  "ontologySha256": "99a2d595ac4d3f8f26ff7bc6ad9be23c45726857363165cd7ad95d39962d4452",
+  "ontologyMetadataSha256": "a54599fd990c4d8013061f7c3fea4b19b2c4dbc4f03807e09b21c8402fbffe65",
+  "sdkTreeSha256": "5ddb445d5684a73d9d0fabcc46b17d0d3941dca3a5ca3bec3f79e46ab47d11e2",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "69edecd2dd24a0e4d8dc1c12316d404bac66415af667806ba9f81a161f06b951"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "40121b1070f5f89cbc51abb6b0d7c233ef50f0b091bf1e1c9d056e89eba32235"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "2c33ef38a010b100e3de315a926a7cb5cda3d88957809bdc7a07b793838a6b16"
+    },
+    {
+      "path": "sdk/ontology/actions/advanceShootPhase.ts",
+      "sha256": "dd0bcf5a2ef4211175e7ef1e8a616707d43e4d44fc670052ef3698117a31eaa8"
+    },
+    {
+      "path": "sdk/ontology/actions/approveImageSetDelivery.ts",
+      "sha256": "deccd6812f4f819f295e0950a9ef30b03ebb729b513f8e0eebb385afa9685b76"
+    },
+    {
+      "path": "sdk/ontology/actions/registerEngagementIntake.ts",
+      "sha256": "b569147c0a322b10b03c1eb89038330740414303fd65cb3fe4a006b1a6478426"
+    },
+    {
+      "path": "sdk/ontology/actions/renewOperatorIdentity.ts",
+      "sha256": "07785d1e56d5923c67d974c8c3cd406594305ed94e02e59d9e387aaa9b3e0a2d"
+    },
+    {
+      "path": "sdk/ontology/actions/submitRightsAssessment.ts",
+      "sha256": "9651882d0540571658e723049836043992a18aa7ec8455e7135f424fa30dcc10"
+    },
+    {
+      "path": "sdk/ontology/actions/verifyGuardianConsent.ts",
+      "sha256": "c142eb4fe8548c2a4b2ca9261a7e1dadc9dfb100721d1d34a42d4389208b5d95"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "eb1510a3ced3620c564d23b3d1789fb2f4cbde012126d361e4075a89c5fbe83d"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "20edd18eafef1cc4f4cb844f360b4e162e6dedd8a8bf2a1864619a9b7020f17b"
+    },
+    {
+      "path": "sdk/ontology/objects/EngagementIntake.ts",
+      "sha256": "053f5ba7d905c0921687d636f3e3f656e4c231f95adbd925a6fd7a73b49ef9d0"
+    },
+    {
+      "path": "sdk/ontology/objects/GuardianConsentRecord.ts",
+      "sha256": "5d61c956d35ee80e3cb638933f6924071bd8418f4a854fbaf4ca0b58525dfaa7"
+    },
+    {
+      "path": "sdk/ontology/objects/ImageRightsAssessment.ts",
+      "sha256": "07114d1766697cd2a6878f05d0953318fe6a66f82d0c55be57569eddee6f3b99"
+    },
+    {
+      "path": "sdk/ontology/objects/ImageSetDelivery.ts",
+      "sha256": "c4a5a2052aadbcbde8665c5ccd25b5dfcb3ce80c9f56b60c31f904774271fd18"
+    },
+    {
+      "path": "sdk/ontology/objects/OperatorIdentity.ts",
+      "sha256": "9fe8d8bcb6c8ea9649b23068d5743c547938222c715900bc6d50053ec18a07a1"
+    },
+    {
+      "path": "sdk/ontology/objects/ShootPhase.ts",
+      "sha256": "80dd54782b0d5ff5702e73204c3c5ac41d69502aac9ebdc5a9e78d6c67485b92"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-7420
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.photographicactivitiesisic7420.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-7420")
+  (:iri-base "https://itonami.cloud/ns/photographic-activities-isic-7420#")
+
+  (class :photographic-activities-isic-7420/EngagementIntake
+    (:extends [:kotoba/Resource])
+    (:implements [:photographic-activities-isic-7420/DomainGovernedArtifact])
+    (:primary-key :photographic-activities-isic-7420/entityId)
+    (:required [:photographic-activities-isic-7420/entityId :photographic-activities-isic-7420/subjectName :photographic-activities-isic-7420/engagementDate :photographic-activities-isic-7420/sessionDurationMinutes :photographic-activities-isic-7420/isMinorSubject :photographic-activities-isic-7420/estimatedFee])
+    (:invariant "An engagement may not advance to ImageSetDelivery until all linked ImageRightsAssessment records have rightsCleared=true and all GuardianCon")
+    (:meaning "governor"))
+
+  (class :photographic-activities-isic-7420/ImageRightsAssessment
+    (:extends [:kotoba/Resource])
+    (:implements [:photographic-activities-isic-7420/DomainGovernedArtifact])
+    (:primary-key :photographic-activities-isic-7420/entityId)
+    (:required [:photographic-activities-isic-7420/entityId :photographic-activities-isic-7420/assessmentDate :photographic-activities-isic-7420/usageCategory :photographic-activities-isic-7420/licenseType :photographic-activities-isic-7420/rightsCleared :photographic-activities-isic-7420/regulatoryNotes])
+    (:invariant "If EngagementIntake.isMinorSubject is true, at least one GuardianConsentRecord must exist with consentVerified=true before any ShootPhase be")
+    (:meaning "policy"))
+
+  (class :photographic-activities-isic-7420/GuardianConsentRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:photographic-activities-isic-7420/DomainGovernedArtifact])
+    (:primary-key :photographic-activities-isic-7420/entityId)
+    (:required [:photographic-activities-isic-7420/entityId :photographic-activities-isic-7420/guardianName :photographic-activities-isic-7420/guardianRelationship :photographic-activities-isic-7420/consentObtainedAt :photographic-activities-isic-7420/consentVerified :photographic-activities-isic-7420/minorAgeYears])
+    (:invariant "No EngagementIntake may be created or linked to an OperatorIdentity where OperatorIdentity.activeStatus is false or isVerified is false.")
+    (:meaning "access-control"))
+
+  (class :photographic-activities-isic-7420/ImageSetDelivery
+    (:extends [:kotoba/Resource])
+    (:implements [:photographic-activities-isic-7420/DomainGovernedArtifact])
+    (:primary-key :photographic-activities-isic-7420/entityId)
+    (:required [:photographic-activities-isic-7420/entityId :photographic-activities-isic-7420/deliveryDate :photographic-activities-isic-7420/imageCount :photographic-activities-isic-7420/resolutionStandard :photographic-activities-isic-7420/qualityApproved :photographic-activities-isic-7420/deliveryChannel])
+    (:invariant "ShootPhase records linked to a single EngagementIntake must form a strictly ordered sequence by phaseOrder with no gaps, and at most one pha")
+    (:meaning "workflow"))
+
+  (class :photographic-activities-isic-7420/ShootPhase
+    (:extends [:kotoba/Resource])
+    (:implements [:photographic-activities-isic-7420/DomainGovernedArtifact])
+    (:primary-key :photographic-activities-isic-7420/entityId)
+    (:required [:photographic-activities-isic-7420/entityId :photographic-activities-isic-7420/phaseName :photographic-activities-isic-7420/startedAt :photographic-activities-isic-7420/completedAt :photographic-activities-isic-7420/isCurrent :photographic-activities-isic-7420/phaseOrder])
+    (:invariant "An ImageSetDelivery record may only be created when the associated EngagementIntake has at least one ShootPhase with phaseName='post-process")
+    (:meaning "quality-assurance"))
+
+  (class :photographic-activities-isic-7420/OperatorIdentity
+    (:extends [:kotoba/Resource])
+    (:implements [:photographic-activities-isic-7420/DomainGovernedArtifact])
+    (:primary-key :photographic-activities-isic-7420/entityId)
+    (:required [:photographic-activities-isic-7420/entityId :photographic-activities-isic-7420/operatorName :photographic-activities-isic-7420/licenseNumber :photographic-activities-isic-7420/licenseIssuedAt :photographic-activities-isic-7420/isVerified :photographic-activities-isic-7420/activeStatus])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A verified identity record for a licensed photographic operator authorized to perform engagements under this ontology."))
+
+  (relation :photographic-activities-isic-7420/engagementHasShootPhases
+    (:from :photographic-activities-isic-7420/EngagementIntake)
+    (:to :photographic-activities-isic-7420/ShootPhase)
+    (:foreign-key :photographic-activities-isic-7420/entityId))
+
+  (relation :photographic-activities-isic-7420/engagementRequiresRightsAssessment
+    (:from :photographic-activities-isic-7420/EngagementIntake)
+    (:to :photographic-activities-isic-7420/ImageRightsAssessment)
+    (:foreign-key :photographic-activities-isic-7420/entityId))
+
+  (relation :photographic-activities-isic-7420/engagementTriggersConsentScreening
+    (:from :photographic-activities-isic-7420/EngagementIntake)
+    (:to :photographic-activities-isic-7420/GuardianConsentRecord)
+    (:foreign-key :photographic-activities-isic-7420/entityId))
+
+  (relation :photographic-activities-isic-7420/engagementDeliversImageSet
+    (:from :photographic-activities-isic-7420/EngagementIntake)
+    (:to :photographic-activities-isic-7420/ImageSetDelivery)
+    (:foreign-key :photographic-activities-isic-7420/entityId))
+
+  (relation :photographic-activities-isic-7420/operatorPerformsEngagement
+    (:from :photographic-activities-isic-7420/OperatorIdentity)
+    (:to :photographic-activities-isic-7420/EngagementIntake)
+    (:foreign-key :photographic-activities-isic-7420/entityId))
+
+  (action :photographic-activities-isic-7420/register-engagement-intake
+    (:target :photographic-activities-isic-7420/EngagementIntake)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new engagement intake record, validating subject information and determining whether minor-subject consent screening is required."))
+
+  (action :photographic-activities-isic-7420/submit-rights-assessment
+    (:target :photographic-activities-isic-7420/ImageRightsAssessment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a regulatory image-rights assessment for an engagement, evaluating usage permissions and licensing obligations."))
+
+  (action :photographic-activities-isic-7420/verify-guardian-consent
+    (:target :photographic-activities-isic-7420/GuardianConsentRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Verifies that guardian consent has been properly obtained and documented for a minor subject, cross-checking identity records."))
+
+  (action :photographic-activities-isic-7420/approve-image-set-delivery
+    (:target :photographic-activities-isic-7420/ImageSetDelivery)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Approves a final image set for delivery after quality assurance review and rights clearance confirmation."))
+
+  (action :photographic-activities-isic-7420/advance-shoot-phase
+    (:target :photographic-activities-isic-7420/ShootPhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transitions the current shoot phase to completed and activates the next phase in the photographic workflow."))
+
+  (action :photographic-activities-isic-7420/renew-operator-identity
+    (:target :photographic-activities-isic-7420/OperatorIdentity)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Renews or re-verifies a licensed operator's identity record, confirming continued authorization to perform engagements."))
+
+)
